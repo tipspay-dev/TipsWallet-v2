@@ -1,0 +1,20 @@
+cat > .gitignore <<'EOF'
+node_modules
+dist
+build
+.next
+.vercel
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+*.log
+
+cache
+out
+broadcast
+
+coverage
+EOF
