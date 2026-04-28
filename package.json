@@ -1,0 +1,49 @@
+{
+  "name": "tipschain-ecosystem",
+  "version": "1.0.0",
+  "description": "TipsChain Production Ecosystem - TipsWallet, TipsDEX, and Bridge Intelligence",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "install": "pnpm install",
+    "typecheck": "turbo run typecheck",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "dev:wallet": "turbo run dev --filter=tipswallet",
+    "dev:dex": "turbo run dev --filter=tipsdex",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "compile": "hardhat compile",
+    "deploy:tipschain": "hardhat run scripts/deploy.js --network tipschain",
+    "update-registry": "hardhat run scripts/update-registry.js --network tipschain",
+    "verify": "hardhat verify --network tipschain",
+    "serve:frontend": "npx http-server frontend -p 8080 -o",
+    "validate:ecosystem": "node scripts/validate-ecosystem.js",
+    "validate:onchain": "node scripts/validate-onchain.js",
+    "test": "node scripts/test-config.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3",
+    "turbo": "^1.11.3",
+    "prettier": "^3.2.4",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "@nomicfoundation/hardhat-toolbox": "^2.0.2",
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "ethers": "^5.7.2",
+    "hardhat": "^2.28.6"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^4.9.6",
+    "dotenv": "^16.4.5"
+  },
+  "packageManager": "pnpm@8.15.0",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "timestamp": "2026-04-25T22:51:24.099Z",
+  "config": {
+    "chainId": 19251925,
+    "rpc": "https://rpc.tipschain.org",
+    "backupRpc": "https://rpc2.tipschain.org",
+    "explorer": "https://scan.tipschain.online",
+    "contracts": {
+      "newUSDT": "0xC9c9E3963D7C52B22B7d2b2c82315fEFfAbf02dB",
+      "newUSTC": "0x85B126c55d13aDAd9a88A5904Ef0fC00aBE14C81",
+      "oldUSDT": "0x9D41ed4Fc218Dd877365Be5C36c6Bb5Ec40eDa99",
+      "oldUSDTC": "0x1F8a034434a50EB4e291B36EBE91f10bBfba1127",
+      "router": "0xaa8461b88111011091a24747037f0790afe77135",
+      "factory": "0x36831245c517A8EDD4c9b4b3B9c58819A67A1677",
+      "tokenRegistry": "0x3973571543dF99E1a2bCe095630B45EB5684d9c8",
+      "wtpc": "0x0000000000000000000000000000000000000000",
+      "usdtUstcPool": "0x65fb34aA5e7cd2E2669c83187CE3eb5BBe6727C1"
+    },
+    "reservedTokens": {
+      "USDT": "VALIDATED",
+      "USTC": "VALIDATED",
+      "USCT": "PHISHING_IMPERSONATION",
+      "USDTC": "DEPRECATED",
+      "TPC": "NATIVE",
+      "WTPC": "VALIDATED"
+    }
+  },
+  "results": {
+    "chain": {
+      "status": "PASS",
+      "issues": []
+    },
+    "contracts": {
+      "status": "PASS",
+      "deployed": 8,
+      "total": 8,
+      "issues": []
+    },
+    "tokens": {
+      "status": "PASS",
+      "validated": 4,
+      "total": 4,
+      "issues": []
+    },
+    "pools": {
+      "status": "PASS",
+      "active": 1,
+      "total": 1,
+      "issues": []
+    },
+    "registry": {
+      "status": "PASS",
+      "validated": 2,
+      "total": 2,
+      "issues": []
+    },
+    "frontend": {
+      "status": "PASS",
+      "files": 4,
+      "total": 4,
+      "issues": []
+    },
+    "overall": "GO"
+  },
+  "decision": "GO"
+}

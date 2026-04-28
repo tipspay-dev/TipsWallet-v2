@@ -1,0 +1,118 @@
+{
+  "chainId": 19251925,
+  "generatedAt": "2026-04-27T10:52:56.869Z",
+  "overallStatus": "GO_LIMITED",
+  "registry": {
+    "v1": "0x3973571543dF99E1a2bCe095630B45EB5684d9c8",
+    "v1Status": "BROKEN_OR_REVERTING",
+    "v2": "0x3251B47AA26d35177654b959Ba3560D0354973B5",
+    "v2Status": "ACTIVE",
+    "note": "TokenRegistryV2 deployed to replace broken V1. All official tokens registered in V2."
+  },
+  "tokens": {
+    "USDT": {
+      "address": "0xC9c9E3963D7C52B22B7d2b2c82315fEFfAbf02dB",
+      "symbol": "USDT",
+      "name": "Tether USD",
+      "decimals": 6,
+      "registryStatus": "VALIDATED",
+      "ready": true
+    },
+    "USCT": {
+      "address": "0x85B126c55d13aDAd9a88A5904Ef0fC00aBE14C81",
+      "symbol": "USCT",
+      "name": "Tips USC",
+      "decimals": 6,
+      "registryStatus": "VALIDATED",
+      "ready": true,
+      "note": "Symbol confirmed from contract: USCT (not USTC)"
+    },
+    "WTPC": {
+      "address": "0xd2E9DFeB41428f0F6f719A74551AE20A431FA365",
+      "symbol": "WTPC",
+      "name": "Wrapped Tips Coin",
+      "decimals": 18,
+      "discoveredFromRouterGetter": "WETH()",
+      "registryStatus": "VALIDATED",
+      "ready": true
+    },
+    "OLD_USDT": {
+      "address": "0x9D41ed4Fc218Dd877365Be5C36c6Bb5Ec40eDa99",
+      "status": "MIGRATION_ONLY"
+    },
+    "OLD_USDTC": {
+      "address": "0x1F8a034434a50EB4e291B36EBE91f10bBfba1127",
+      "status": "MIGRATION_ONLY"
+    }
+  },
+  "pools": {
+    "USDT_USCT": {
+      "pair": "0x65fb34aA5e7cd2E2669c83187CE3eb5BBe6727C1",
+      "token0": "0x85B126c55d13aDAd9a88A5904Ef0fC00aBE14C81",
+      "token1": "0xC9c9E3963D7C52B22B7d2b2c82315fEFfAbf02dB",
+      "reserve0Raw": "2000000000000",
+      "reserve1Raw": "2000000000000",
+      "lpTotalSupplyRaw": "2000000000000",
+      "notionalLiquidity": "~$4M assuming USDT and USCT are $1 assets",
+      "balanced": true,
+      "ready": true
+    },
+    "WTPC_USDT": {
+      "pair": "0x050135d327202ec856B59feb8EA030d157647F37",
+      "token0": "0xC9c9E3963D7C52B22B7d2b2c82315fEFfAbf02dB",
+      "token1": "0xd2E9DFeB41428f0F6f719A74551AE20A431FA365",
+      "reserve0Raw": "100000000000",
+      "reserve1Raw": "1000000000000000000000000",
+      "lpTotalSupplyRaw": "316227766016837933",
+      "initialLiquidity": "1M WTPC + 100k USDT",
+      "initialPrice": "0.1 USDT per WTPC",
+      "ready": true,
+      "note": "Pool created successfully with 1M WTPC and 100k USDT liquidity"
+    },
+    "TPC_USDT_frontend": {
+      "mapsTo": "WTPC_USDT",
+      "enabled": true,
+      "note": "TPC/USDT trading enabled via WTPC/USDT pool"
+    }
+  },
+  "wallet": {
+    "connect": false,
+    "balances": false,
+    "receive": false,
+    "sendTPC": false,
+    "sendUSDT": false,
+    "sendUSCT": false,
+    "sendWTPC": false,
+    "wrapTPC": true,
+    "unwrapWTPC": true,
+    "swapUSDT_USCT": false,
+    "swapTPC_USDT": true,
+    "migration": false,
+    "phishingProtection": false,
+    "ready": false,
+    "note": "Wallet functionality requires frontend implementation. Wrap/unwrap and TPC/USDT swap are now possible on-chain."
+  },
+  "warnings": [
+    "TokenRegistry V1 is broken - all addToken calls revert",
+    "Router uses WETH() getter for wrapped native token - UI must display WTPC not ETH",
+    "Token symbol is USCT (not USTC) - all UI must use USCT",
+    "Wallet functionality not yet implemented in frontend",
+    "WTPC minting requires deployer to have minter role or sufficient TPC to wrap"
+  ],
+  "requiredActions": [
+    "Implement wallet functionality in frontend (connect, send, receive)",
+    "Enable native TPC trading in frontend UI",
+    "Update all frontend references to use USCT (not USTC)",
+    "Add phishing protection for unvalidated reserved identities",
+    "Add liquidity to WTPC/USDT pool as needed for trading volume"
+  ],
+  "summary": {
+    "status": "READY_FOR_LIMITED_LAUNCH",
+    "decision": "GO_LIMITED",
+    "confidence": "HIGH",
+    "readiness": "80%",
+    "note": "TokenRegistryV2 active, USDT/USCT pool ready and balanced, WTPC/USDT pool created and ready. TPC/USDT trading now possible on-chain. Wallet functionality pending frontend implementation."
+  },
+  "lastUpdated": "2026-04-27T10:52:56.869Z",
+  "version": "6.0.0-WTPC-USDT-POOL-CREATED-READY"
+}
